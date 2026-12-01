@@ -1,19 +1,15 @@
 # Codex config
 
-The repo **is** `~/.codex`. `.gitignore` is deny-by-default: only `AGENTS.md` and
-`config.portable.toml` are tracked. Auth, sessions, databases, plugins, skills and
+The repo **is** `~/.codex`. `.gitignore` is deny-by-default: only
+`config.portable.toml` is tracked. Auth, sessions, databases, plugins, skills and
 the live `config.toml` are never tracked.
 
-## Principles
+## Rules
 
-Rules files (`CLAUDE.md` / `AGENTS.md`):
-- **Positive.** State what you want, not what you don't.
-- **Concise.** As few words as carry the rule.
-- **Durable.** Encode ways of working every model should follow.
-- **Model-agnostic.** Every rule holds for any model.
-
-Settings track only actual preferences; everything else stays at the default.
-`CLAUDE.md` (`.claude` repo) and `AGENTS.md` (`.codex` repo) are identical — change both together.
+Global instructions live in [`yaq1n0/agent-rules`](https://github.com/yaq1n0/agent-rules);
+`~/.codex/AGENTS.md` is a symlink to its `RULES.md`. Settings here follow its
+[`PRINCIPLES.md`](https://github.com/yaq1n0/agent-rules/blob/main/PRINCIPLES.md):
+track only actual preferences, leave everything else at the default.
 
 ## Config
 
@@ -28,3 +24,5 @@ cd ~/.codex && git init && git remote add origin https://github.com/yaq1n0/.code
 git fetch origin && git checkout -f -B main origin/main
 cp config.portable.toml config.toml   # if config.toml exists, prepend these keys instead
 ```
+
+Then set up the rules symlink from [`agent-rules`](https://github.com/yaq1n0/agent-rules#setup).
