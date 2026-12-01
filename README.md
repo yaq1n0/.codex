@@ -1,41 +1,30 @@
-# Portable Codex configuration
+# Codex config
 
-This repository backs up only portable personal Codex preferences. It deliberately
-excludes credentials, conversations, generated state, machine-specific paths, and
-workspace-owned instructions.
+The repo **is** `~/.codex`. `.gitignore` is deny-by-default: only `AGENTS.md` and
+`config.portable.toml` are tracked. Auth, sessions, databases, plugins, skills and
+the live `config.toml` are never tracked.
 
-## How it works
+## Principles
 
-Codex reads its live user configuration from `~/.codex/config.toml`.
-`config.portable.toml` is a backup template maintained by this repository; Codex
-does not read it automatically.
+Rules files (`CLAUDE.md` / `AGENTS.md`):
+- **Positive.** State what you want, not what you don't.
+- **Concise.** As few words as carry the rule.
+- **Durable.** Encode ways of working every model should follow.
+- **Model-agnostic.** Every rule holds for any model.
 
-The live `config.toml` is ignored because Codex also writes machine-specific and
-generated settings into it. When a portable preference changes, manually copy
-only that setting into `config.portable.toml`, review the diff, and commit it.
+Settings track only actual preferences; everything else stays at the default.
+`CLAUDE.md` (`.claude` repo) and `AGENTS.md` (`.codex` repo) are identical — change both together.
 
-```sh
-git -C ~/.codex diff
-git -C ~/.codex add config.portable.toml
-git -C ~/.codex commit -m "Update portable Codex configuration"
-```
+## Config
+
+Codex reads `config.toml`, which it also writes machine-specific state into, so it
+isn't tracked. `config.portable.toml` holds the portable preferences: copy a setting
+into it by hand when it changes.
 
 ## Restore
 
-On a fresh Codex installation where `config.toml` does not yet exist:
-
 ```sh
-cp ~/.codex/config.portable.toml ~/.codex/config.toml
+cd ~/.codex && git init && git remote add origin https://github.com/yaq1n0/.codex.git
+git fetch origin && git checkout -f -B main origin/main
+cp config.portable.toml config.toml   # if config.toml exists, prepend these keys instead
 ```
-
-If `config.toml` already exists, merge the portable settings into it instead of
-overwriting it.
-
-## Exclusions
-
-Do not add `auth.json`, the live `config.toml`, sessions, history, logs, databases,
-caches, plugins, skills, pets, or temporary files. `AGENTS.md` is also excluded so
-workspace or bootstrap instruction policy retains a single owner.
-
-Configuration reference:
-<https://learn.chatgpt.com/docs/config-file/config-basic>
